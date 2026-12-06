@@ -1,0 +1,25 @@
+#ifndef MYGAME_H
+#define MYGAME_H
+#include "BoardGame_Framework.h"
+
+
+class NumericalBoard : public bgf::Board<int> {
+private:
+    static constexpr int BLANK = 0 ;
+
+public:
+    NumericalBoard();
+
+    bool update_board(const bgf::Move<int>& move) override;
+    bool is_win(const bgf::Player<int>& player) const override;
+    bool is_draw(const bgf::Player<int>& player) const override;
+};
+
+class NumericalConsoleUI : public bgf::ConsoleUI<int> {
+public:
+    NumericalConsoleUI();
+    std::array<std::shared_ptr<bgf::Player<int>>, 2> setup_players() override;
+    std::optional<bgf::Move<int>> get_human_move(const bgf::Player<int>& player) override;
+};
+
+#endif
