@@ -118,6 +118,38 @@ bool NumericalBoard :: is_draw(const Player<int>& player) const {
     return false ;
 }
 
+vector<Move<int>> NumericalBoard :: get_valid_moves(int symbol) const {
+    vector<Move<int>> moves ;
+    for(int value = 1 ; value <= 9 ; ++value) {
+        //player 1 odd , player 2 even
+        bool my_number = false ;
+        if(symbol == 1 && value % 2 == 1) {
+            my_number = true ;
+        }
+        if(symbol == 2 && value % 2 == 0) {
+            my_number = true ;
+        }
+        bool used = false ;
+        for(int i = 0 ; i < 3 ; ++i) {
+            for(int j = 0 ; j < 3 ; ++j) {
+                if(board[i][j] == value) {
+                    used = true ;
+                }
+            }
+        }
+        if(my_number && !used) {
+            for(int i = 0 ; i < 3 ; ++i) {
+                for(int j = 0 ; j < 3 ; ++j) {
+                    if(board[i][j] == BLANK) {
+                        moves.push_back(Move<int>(i, j, value));
+                    }
+                }
+            }
+        }
+    }
+    return moves ;
+}
+
 NumericalConsoleUI :: NumericalConsoleUI() : ConsoleUI<int>(3) {} 
 
 array<shared_ptr<Player<int>>, 2> NumericalConsoleUI::setup_players() {
@@ -126,6 +158,10 @@ array<shared_ptr<Player<int>>, 2> NumericalConsoleUI::setup_players() {
         PlayerType type = prompt_player_type(label);
 
         switch (type) {
+        case PlayerType::RANDOM:
+            return make_shared<RandomPlayer<int>>(name, symbol);
+        case PlayerType::AI:
+            return make_shared<RandomPlayer<int>>(name, symbol);
         case PlayerType::HUMAN:
         default:
             return make_shared<Player<int>>(name, symbol, PlayerType::HUMAN);
