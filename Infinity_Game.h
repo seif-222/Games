@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 
-// 3x3 Infinity Tic-Tac-Toe. After six marks are on the board, the oldests
+// 3x3 Infinity Tic-Tac-Toe. After six marks are on the board, the oldest
 // mark expires before each new move is placed.
 class InfinityBoard : public bgf::Board<char> {
 private:

@@ -118,33 +118,26 @@ InfinityConsoleUI::InfinityConsoleUI()
 
 std::array<std::shared_ptr<bgf::Player<char>>, 2>
 InfinityConsoleUI::setup_players() {
-    std:: string x_name = prompt_player_name ("Player X"); bgf:: PlayerType x_type = prompt_player_type ("Player X"); std::string o_name = prompt_player_name("Player 0"); bgf:: PlayerType o_type = prompt_player_type("Player 0");
+    std::string x_name = prompt_player_name("Player X");
+    bgf::PlayerType x_type = prompt_player_type("Player X");
+    std::string o_name = prompt_player_name("Player O");
+    bgf::PlayerType o_type = prompt_player_type("Player O");
 
-std:: shared_ptr<bgf:: Player<char>> x_player;
+    std::shared_ptr<bgf::Player<char>> x_player;
+    if (x_type == bgf::PlayerType::HUMAN) {
+        x_player = std::make_shared<bgf::Player<char>>(x_name, 'X', bgf::PlayerType::HUMAN);
+    } else {
+        x_player = std::make_shared<bgf::RandomPlayer<char>>(x_name, 'X');
+    }
 
-(x_type == bgf:: PlayerType:: HUMAN) {
+    std::shared_ptr<bgf::Player<char>> o_player;
+    if (o_type == bgf::PlayerType::HUMAN) {
+        o_player = std::make_shared<bgf::Player<char>>(o_name, 'O', bgf::PlayerType::HUMAN);
+    } else {
+        o_player = std::make_shared<bgf::RandomPlayer<char>>(o_name, 'O');
+    }
 
-x_player = std::make_shared<bgf:: Player<char>>(x_name, 'X',
-
-bgf:: PlayerType:: HUMAN);
-
-} else {
-
-x_player = std::make_shared<bgf:: RandomPlayer<char>>(x_name, 'X');
-
-}
-
-std:: shared_ptr<bgf::Payer<char>> o_player;
-
-if (o_type == bgf:: PlayerType:: HUMAN) {
-
-o_player = std::make_shared<bgf:: Player<char>>(o_name, '0', bgf:: PlayerType:: HUMAN); } else {
-
-o_player = std::make_shared<bgf:: RandomPlayer<char>>(o_name, '0');
-
-}
-
-return { x_player, o_player };
+    return { x_player, o_player };
 }
 
 std::optional<bgf::Move<char>>
