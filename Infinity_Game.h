@@ -1,0 +1,43 @@
+#pragma once
+
+#include "BoardGame_Framework.h"
+
+#include <array>
+#include <deque>
+#include <memory>
+#include <optional>
+#include <string>
+#include <vector>
+
+// 3x3 Infinity Tic-Tac-Toe. After six marks are on the board, the oldest
+// mark expires before each new move is placed.
+class InfinityBoard : public bgf::Board<char> {
+private:
+    static constexpr char BLANK = ' ';
+
+    std::deque<bgf::Move<char>> mark_order;
+    char next_symbol = 'X';
+
+    char other_symbol(char symbol) const;
+    bool has_three(char symbol) const;
+    int count_marks() const;
+
+public:
+    InfinityBoard();
+
+    bool update_board(const bgf::Move<char>& move) override;
+    bool is_win(const bgf::Player<char>& player) const override;
+    bool is_draw(const bgf::Player<char>& player) const override;
+    std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
+
+    std::optional<bgf::Move<char>> get_next_expiring_move() const;
+};
+
+class InfinityConsoleUI : public bgf::ConsoleUI<char> {
+public:
+    InfinityConsoleUI();
+
+    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
+    std::optional<bgf::Move<char>> get_human_move(
+        const bgf::Player<char>& player) override;
+};
