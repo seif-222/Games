@@ -1,0 +1,22 @@
+// File with team details and who did which part of the code
+SECTION:       S21
+
+ZIP_FILE:      A3_S21_Part1_Dalia_20250045_20250309_20250649_20250894.zip
+
+ID1:           20250045
+NAME1:         Ahmed Amr
+FILES1:        Infinity_Game.h, Infinity_Game.cpp
+
+ID2:           20250309
+NAME2:         Seif Mohamed
+FILES2:        main.cpp
+
+ID3:           20250649
+NAME3:         Moaaz Ahmed
+FILES3:        MyGame.h, MyGame.cpp
+
+ID4:           20250894
+NAME4:         Mahmoud Alaa
+FILES4:        Report, UML diagram
+
+GITHUB:        https://github.com/seif-222/Games
