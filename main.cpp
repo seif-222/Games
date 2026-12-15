@@ -2,6 +2,8 @@
 #include "XO_Game.h"
 #include "MyGame.h"
 #include "Infinity_Game.h"
+#include "FourByFourXO.h"
+#include "PyramidXO.h"
 #include <iostream>
 
 void play_xo() {
@@ -30,6 +32,22 @@ void play_infinity() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_fourbyfour() {
+    auto ui = std::make_shared<FourByFourXOConsoleUI>();
+    auto board = std::make_shared<FourByFourXOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_pyramid() {
+    auto ui = std::make_shared<PyramidXOConsoleUI>();
+    auto board = std::make_shared<PyramidXOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 int main() {
     while (true) {
@@ -39,6 +57,8 @@ int main() {
             << "1. Classic X-O (3x3)\n"
             << "2. Numerical Tic-Tac-Toe\n"
             << "3. Infinity Tic-Tac-Toe\n"
+            << "4. Infinity 4x4 Tic-Tac-Toe\n"
+            << "5. Infinity Pyramid Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -60,6 +80,12 @@ int main() {
             break;
         case 3:
             play_infinity();
+            break;
+        case 4:
+            play_fourbyfour();
+            break;
+        case 5:
+            play_pyramid();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
